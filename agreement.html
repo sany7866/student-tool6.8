@@ -1,0 +1,49 @@
+<!-- agreement.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agreement Before Signup</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; margin:0; padding:0; }
+  .container { max-width: 700px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+  h2 { color: #333; text-align: center; margin-bottom: 20px; }
+  p { line-height: 1.6; margin-bottom: 15px; }
+  .checkbox { margin: 20px 0; }
+  button { background: #4CAF50; color: #fff; border: none; padding: 12px 25px; font-size: 16px; border-radius: 5px; cursor: pointer; }
+  button:disabled { background: #ccc; cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Agreement / Terms Before Signup</h2>
+
+    <p>Welcome! Before signing up, please carefully read the following terms:</p>
+
+    <p>1️⃣ Please use the <strong>demo version</strong> first. Only proceed to purchase a plan if you successfully solve your question using the demo.</p>
+    <p>2️⃣ All purchases are <strong>final</strong>. Funds are <strong>non-refundable</strong>.</p>
+    <p>3️⃣ By accepting, you agree to use the service responsibly and understand that results are for educational purposes.</p>
+
+    <div class="checkbox">
+      <input type="checkbox" id="agreeCheck"> I have read and agree to the terms above.
+    </div>
+
+    <button id="agreeBtn" disabled>Proceed to Signup</button>
+  </div>
+
+<script>
+  const agreeCheck = document.getElementById('agreeCheck');
+  const agreeBtn = document.getElementById('agreeBtn');
+
+  agreeCheck.addEventListener('change', function() {
+    agreeBtn.disabled = !this.checked;
+  });
+
+  agreeBtn.addEventListener('click', function() {
+    // Redirect to signup page
+    window.location.href = "signup.html";
+  });
+</script>
+</body>
+</html>

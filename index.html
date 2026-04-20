@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<title>Student Helper Tool</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; }
+
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 20px; background:#004aad; color:white;
+  }
+
+  header a {
+    color:white; text-decoration:none; font-weight:bold;
+    margin-right:15px; cursor:pointer;
+  }
+
+  .nav-right { display:flex; align-items:center; gap:10px; }
+
+  /* 🔥 LIMIT MESSAGE */
+  #limitMsg {
+    text-align:center;
+    color:#b91c1c;
+    font-weight:bold;
+    padding:10px;
+    background:#fee2e2;
+    border-bottom:1px solid #fecaca;
+    min-height:20px;
+    display:none; /* ✅ hide by default */
+  }
+
+  .counter-box {
+    text-align:center;
+    padding:8px;
+    font-weight:bold;
+    background:#f1f5f9;
+    border-bottom:1px solid #ddd;
+  }
+
+  #cooldownTimer {
+    color:red;
+    margin-left:10px;
+  }
+
+  .main { display:flex; min-height:calc(100vh - 60px); }
+
+  .sidebar {
+    width:220px;
+    background:#eee;
+    padding:15px;
+  }
+
+  .sidebar h4 { margin-top:20px; }
+
+  .sidebar button {
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    text-align:left;
+    transition:0.3s;
+  }
+
+  .sidebar button:hover {
+    background:#388e3c; /* ✅ hover added */
+  }
+
+  .content {
+    flex:1;
+    padding:20px;
+  }
+
+  footer {
+    text-align:center;
+    padding:15px;
+    background:#222;
+    color:white;
+  }
+
+  footer a {
+    color:#ddd;
+    margin:0 5px;
+    cursor:pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <!-- LEFT SIDE -->
+  <div class="nav-left">
+    <img src="images/logo.png" alt="Logo" class="logo">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="nav-right">
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+    <a href="contact.html">Support</a>
+  </div>
+</header>
+<!-- 🔥 LIMIT SYSTEM UI -->
+<div id="limitMsg"></div>
+
+<div class="counter-box">
+  <span id="usageCounter">0/5</span>
+  <span id="cooldownTimer"></span>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h4>Free Tool</h4>
+    <button onclick="loadPercentageTool()">Percentage</button>
+
+    <h4>Smart Solver</h4>
+    <button onclick="loadSmartSolver()">Smart Math Solver</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Welcome to Student Helper Tool</h2>
+    <p>Learn, Solve, Practice – All in One Place</p>
+
+    <div id="tool-area">
+      <p>Select a tool from the sidebar to start.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMMENT SECTION -->
+<section id="comment-section" style="margin-top:40px; padding:20px; background:#fff; border-radius:10px;">
+  <h3>💬 Community Help (Ask Your Problem)</h3>
+
+  <input id="commentName" placeholder="Your Name" style="width:100%; padding:10px; margin:10px 0;">
+  
+  <textarea id="commentText" placeholder="Write your math problem..." 
+    style="width:100%; padding:10px; height:100px;"></textarea>
+
+  <button onclick="addComment()" style="margin-top:10px;">Post Comment</button>
+
+  <div id="commentsList" style="margin-top:20px;"></div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#1e3a8a; color:white; padding:20px; margin-top:30px;">
+  
+  <div style="text-align:center; margin-bottom:10px;">
+    <a href="disclaimer.html">Disclaimer</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="terms.html">Terms</a>
+  </div>
+
+  <div style="text-align:center; font-size:14px; opacity:0.8;">
+    © 2026 Math Solver | All Rights Reserved
+  </div>
+
+</footer>
+
+<!-- JS FILES -->
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+<script src="js/main.js"></script>
+
+<!-- TOOLS -->
+ <script src="js/percentage.js"></script>
+<script src="js/smart-math-solver.js"></script>
+
+<!-- OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+</body>
+</html>

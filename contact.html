@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Math Solver</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background:#f4f7fb; color:#333; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color:white;
+      text-align:center;
+      padding:40px 20px;
+    }
+
+    header h1 { font-size:2.5rem; }
+    header p { margin-top:10px; opacity:0.9; }
+
+    .container {
+      max-width:1000px;
+      margin:auto;
+      padding:20px;
+    }
+
+    section {
+      background:white;
+      margin:20px 0;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h2 { color:#1e3a8a; margin-bottom:15px; }
+
+    /* FORM */
+    form { display:flex; flex-direction:column; gap:12px; }
+
+    input, textarea {
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:14px;
+    }
+
+    textarea { min-height:120px; resize:vertical; }
+
+    button {
+      background:#1e3a8a;
+      color:white;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    button:hover { background:#2563eb; }
+
+    /* STATUS */
+    .success {
+      margin-top:10px;
+      padding:10px;
+      background:#e6fffa;
+      color:#065f46;
+      border-radius:6px;
+      display:none;
+    }
+
+    .error {
+      margin-top:10px;
+      padding:10px;
+      background:#ffe6e6;
+      color:#b91c1c;
+      border-radius:6px;
+      display:none;
+    }
+
+    /* CONTACT INFO */
+    .contact-info {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .card {
+      padding:15px;
+      background:#f9fafb;
+      border-radius:10px;
+      border-left:4px solid #1e3a8a;
+    }
+
+    .card a {
+      color:#1e3a8a;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .card a:hover { text-decoration:underline; }
+
+    /* FOOTER */
+    footer {
+      text-align:center;
+      padding:20px;
+      color:#666;
+      font-size:0.9rem;
+    }
+
+    @media(max-width:768px) {
+      .contact-info {
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📞 Contact Us</h1>
+  <p>Need help? Have questions? We're here for you!</p>
+</header>
+
+<div class="container">
+
+  <!-- CONTACT FORM -->
+  <section>
+    <h2>Send a Message</h2>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" placeholder="Write your message..."></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div id="successMsg" class="success">✅ Message sent successfully!</div>
+    <div id="errorMsg" class="error">❌ Please fill all fields correctly.</div>
+  </section>
+
+  <!-- CONTACT DETAILS -->
+  <section>
+    <h2>Contact Information</h2>
+
+    <div class="contact-info">
+
+      <div class="card">
+        <strong>👤 Name</strong><br>
+        Ali
+      </div>
+
+      <div class="card">
+        <strong>📧 Email</strong><br>
+        <a href="mailto:techbusiness7866@gmail.com">
+          techbusiness7866@gmail.com
+        </a>
+      </div>
+
+      <div class="card">
+        <strong>📱 Phone / WhatsApp</strong><br>
+        <a href="tel:+923001628817">
+          +92 300 1628817
+        </a><br>
+        <a href="https://wa.me/923001628817" target="_blank">
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="card">
+        <strong>🕒 Support Hours</strong><br>
+        Mon – Sat: 10 AM – 8 PM
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2026 Math Solver | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const success = document.getElementById("successMsg");
+  const error = document.getElementById("errorMsg");
+
+  success.style.display = "none";
+  error.style.display = "none";
+
+  if (!name || !email || !message) {
+    error.style.display = "block";
+    return;
+  }
+
+  // Future: connect backend/email API here
+  console.log({name, email, message});
+
+  success.style.display = "block";
+  document.getElementById("contactForm").reset();
+});
+</script>
+
+</body>
+</html>

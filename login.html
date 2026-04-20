@@ -1,0 +1,46 @@
+<script>
+const loginForm = document.getElementById('loginForm');
+const loginMsg = document.getElementById('login-msg');
+
+loginForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+
+  // Basic Gmail format check
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+  if(!emailRegex.test(email)) {
+    loginMsg.style.color = 'red';
+    loginMsg.innerText = 'Enter a valid Gmail address!';
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  const user = users.find(u => u.email === email && u.password === password);
+
+  if(user){
+    // Initialize default fields
+    if(!user.name) user.name = "Student";
+    if(!user.plan) user.plan = "free";
+    if(!user.usage) user.usage = { algebra:0, geometry:0, trigonometry:0, calculus:0, statistics:0 };
+
+    localStorage.setItem('user', JSON.stringify(user));
+
+    loginMsg.style.color = 'green';
+    loginMsg.innerText = `Welcome back, ${user.name}! Redirecting...`;
+
+    // Disable login to prevent double submit
+    loginForm.querySelector('button[type="submit"]').disabled = true;
+
+    setTimeout(() => {
+      window.location.href = 'index.html'; // Dashboard or main page
+    }, 1200);
+
+  } else {
+    loginMsg.style.color = 'red';
+    loginMsg.innerText = 'Invalid email or password!';
+    document.getElementById('loginPassword').value = '';
+  }
+});
+</script>s

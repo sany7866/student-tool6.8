@@ -1,0 +1,67 @@
+<script>
+const signupForm = document.getElementById('signupForm');
+const signupMsg = document.getElementById('signup-msg');
+
+signupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  let name = document.getElementById('name').value.trim();
+  let email = document.getElementById('email').value.trim();
+  let password = document.getElementById('password').value.trim();
+  let whatsapp = document.getElementById('whatsapp').value.trim();
+
+  // Basic validation
+  if(!name || !email || !password){
+    signupMsg.style.color = 'red';
+    signupMsg.innerText = 'All required fields must be filled!';
+    return;
+  }
+
+  // Gmail validation
+  const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+  if(!gmailRegex.test(email)){
+    signupMsg.style.color = 'red';
+    signupMsg.innerText = 'Use a valid Gmail address!';
+    return;
+  }
+
+  // Sanitize WhatsApp
+  whatsapp = whatsapp.replace(/[^\d]/g, "");
+
+  let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+  // Duplicate email check
+  if(users.find(u => u.email === email)){
+    signupMsg.style.color = 'red';
+    signupMsg.innerText = 'Email already registered!';
+    return;
+  }
+
+  // Disable button to prevent double clicks
+  signupForm.querySelector('button[type="submit"]').disabled = true;
+
+  // Final user object
+  let newUser = {
+    id: Date.now(),
+    name,
+    email,
+    password,
+    whatsapp,
+    plan: "free",
+    usage: { algebra:0, geometry:0, trigonometry:0, calculus:0, statistics:0 },
+    paidMember: false
+  };
+
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+
+  signupMsg.style.color = 'green';
+  signupMsg.innerText = 'Signup successful! Redirecting to login...';
+
+  signupForm.reset();
+
+  setTimeout(() => {
+    window.location.href = 'login.html';
+  }, 1200);
+});
+</script>
